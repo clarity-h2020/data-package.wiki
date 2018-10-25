@@ -14,3 +14,12 @@ The data included in the package may be provided as:
 
 A typical CLARITY Data Package would be according to the following structure:
 
+datapackage.json  # (required) metadata and schemas for this CLARITY data package
+README.md         # (optional) README file (in markdown format) describing the purpose of this data package
+
+# data files MUST go in "data" subdirectory (this subdirectory may have additional subdirectories for further organizing the datasets in the data package
+data/mydata.csv
+data/hazards/heat-waves/summer-days-index.tif
+
+# the directory for code scripts (by convention scripts go in a scripts directory) for processing or analyzing the data
+scripts/my-preparation-script.py
