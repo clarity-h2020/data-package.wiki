@@ -157,25 +157,38 @@ Example: "contributors": [{ "title": "Joe Bloggs", "email": "joe@bloggs.com", "p
 This property is not legally binding and does not guarantee the package is licensed under the terms defined in this property.
 "licenses" MUST be an array. Each item in the array is a License object. The object MUST contain a name property and/or a path property. It MAY contain a title property.</td>
 </tr>
-
-
-
 <tr>
-<td><i><b></b></i></td>
-<td></td>
+<td><i><b>image</b></i></td>
+<td>Character string without length restriction</td>
 <td>0/1</td>
 <td>OPTIONAL</td>
-<td>MANDATORY</td>
-<td></td>
+<td>OPTIONAL</td>
+<td>An image to use for this data package. For example, when showing the package in a listing.
+ 
+The value of the image property MUST be a string pointing to the location of the image. The string must be a url-or-path, that is a fully qualified HTTP address, or a relative POSIX path (see the url-or-path definition in Data Resource for details).</td>
 </tr>
 <tr>
-<td><i><b></b></i></td>
-<td></td>
-<td>0/1</td>
-<td>OPTIONAL</td>
+<td><i><b>resources</b></i></td>
+<td>List of Resource objects</td>
+<td>1+</td>
 <td>MANDATORY</td>
-<td></td>
+<td>MANDATORY</td>
+<td>
+The resources property is required, with at least one resource.
+
+Packaged data resources are described in the resources property of the package descriptor. This property MUST be an array of objects. 
+Each object MUST follow the Data Resource specification (https://frictionlessdata.io/specs/data-resource/) OR the CLARITY extension of the Data Resource specification for concrete resources needed as input for the CSIS (e.g,, Hazard, Exposure, Vulnerability, etc. Maps Resources). 
+See Resources tab (and its extensions) for a detailed list of attributes of the object.
+ 
+Note: According to the Data Resource specification () ""A resource MUST contain a property describing the location of the data associated to the resource. The location of resource data MUST be specified by the presence of one (and only one) of these two properties:
+ * path: for data in files located online or locally on disk.
+ * data: for data inline in the descriptor itself.""
+ 
+Note: CSIS Data Packages ONLY support resources that describe their location with the ""path"" property. This is to avoid having Data Package descriptors (.json) files bloated with thousands of text lines enconding the data which would make unamageable and unreadable the descriptor. Instead of that, CSIS Data Packages forces to store that data in a file and reference it within the Data Package itself or to a remote location."
+</td>
 </tr>
+
+
 <tr>
 <td><i><b></b></i></td>
 <td></td>
@@ -396,7 +409,7 @@ Note on semantics: use of the "author" property does not imply that that person 
 <tr>
 <td><i><b>price</b></i></td>
 <td>Float</td>
-<td>0/1</td>
+<td>1</td>
 <td>N/A</td>
 <td>MANDATORY</td>
 <td>The price of the data package. If the data package is free, then the value of this parameter MUST be 0.0</td>
@@ -404,7 +417,7 @@ Note on semantics: use of the "author" property does not imply that that person 
 <tr>
 <td><i><b>currency</b></i></td>
 <td>String enumeration</td>
-<td>0/1</td>
+<td>1</td>
 <td>N/A</td>
 <td>MANDATORY</td>
 <td>The currency property of a price is given. It must be one of of the codes listed here: https://www.currency-iso.org/en/home/tables/table-a1.html.
