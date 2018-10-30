@@ -147,13 +147,19 @@ Example: "contributors": [{ "title": "Joe Bloggs", "email": "joe@bloggs.com", "p
 </td>
 </tr>
 <tr>
-<td><i><b></b></i></td>
-<td></td>
-<td>0/1</td>
+<td><i>licenses<b></b></i></td>
+<td>List of License objects</td>
+<td>0*</td>
 <td>OPTIONAL</td>
 <td>MANDATORY</td>
-<td></td>
+<td>The license(s) under which the package is provided.
+
+This property is not legally binding and does not guarantee the package is licensed under the terms defined in this property.
+"licenses" MUST be an array. Each item in the array is a License object. The object MUST contain a name property and/or a path property. It MAY contain a title property.</td>
 </tr>
+
+
+
 <tr>
 <td><i><b></b></i></td>
 <td></td>
@@ -343,3 +349,53 @@ Note on semantics: use of the "author" property does not imply that that person 
 </tr>
 </tbody>
 </table>
+
+
+
+<b>License object:</b>
+<table>
+<thead>
+<tr>
+<th colspan="3">Attribute</th>
+<th colspan="2">Obligation / Condition</th>
+<th rowspan="2">Description</th>
+</tr>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Multiplicity</th>
+<th>FrictionlessData</th>
+<th>CSIS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><i><b>name</b></i></td>
+<td>String enumeration</td>
+<td>0/1</td>
+<td>OPTIONAL</td>
+<td>MANDATORY</td>
+<td>The name MUST be an Open Definition license ID (see https://licenses.opendefinition.org/)</td>
+</tr>
+<tr>
+<td><i><b>path</b></i></td>
+<td>Character string without length restriction</td>
+<td>0/1</td>
+<td>OPTIONAL</td>
+<td>MANDATORY</td>
+<td>A url-or-path string, that is a fully qualified HTTP address, or a relative POSIX path (see the url-or-path definition in Data Resource for details).</td>
+</tr>
+<tr>
+<td><i><b>title</b></i></td>
+<td>Character string without length restriction</td>
+<td>0/1</td>
+<td>OPTIONAL</td>
+<td>OPTIONAL</td>
+<td>A human-readable title</td>
+</tr>
+</tbody>
+</table>
+
+
+* PRICE
+* CURRENCY"
