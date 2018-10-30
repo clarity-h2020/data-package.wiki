@@ -2,7 +2,7 @@
 
 The following is a list of attributes contained in the general part of the descriptor.
 
-<table style='font-family:"Courier New", Courier, monospace; font-size:40%'>
+<table>
 <thead>
 <tr>
 <th colspan="3">Attribute</th>
@@ -61,60 +61,79 @@ Note 3: adding versioning to the url (pending)</td>
 <td>A version string identifying the version of the package. It should conform to the Semantic Versioning requirements (http://semver.org/) and should follow the Data Package Version pattern (https://frictionlessdata.io/specs/patterns/#data-package-version): MAJOR.MINOR.PATCH (e.g., 1.0.0)</td>
 </tr>
 <tr>
-<td><i><b></b></i></td>
-<td></td>
+<td><i><b>profile</b></i></td>
+<td>Character string without length restriction</td>
 <td>0/1</td>
 <td>OPTIONAL</td>
 <td>MANDATORY</td>
-<td></td>
+<td>A string identifying the profile of this descriptor as per the profiles specification (https://frictionlessdata.io/specs/profiles/).
+ 
+Different kinds of data need different data and metadata formats. To support these different data and metadata formats we need to extend and specialise the generic Data Package. These specialized types of Data Package (or Data Resource) are termed profiles.
+ 
+Thus, in the context of the CSIS, we define a specialized general Data Package profile. In the same manner, each of the specific resources contained in the "CLARITY Data Package" are defined according to the "CLARITY Data Resource" profile.
+ 
+The value of the profile property is a unique identifier for that profile. This unique identifier MUST be a string in the form of a fully-qualified URL, allowing thus ensuring its uniqueness, that points directly to a JSON Schema that can be used to validate the profile.
+ 
+The profile schema proposed for CLARITY Data Packages is "profile": http://data.myclimateservice.eu/schemas/clarity-data-package-json-schema.json
+
+Note: pending to create clarity-data-package-json-schema.json schema
+</td>
 </tr>
 <tr>
-<td><i><b></b></i></td>
-<td></td>
+<td><i><b>title</b></i></td>
+<td>Character string without length restriction</td>
 <td>0/1</td>
 <td>OPTIONAL</td>
 <td>MANDATORY</td>
-<td></td>
+<td>A string providing a title or one sentence description for this package</td>
+</tr>	
+<tr>
+<td><i><b>description</b></i></td>
+<td>Character string without length restriction</td>
+<td>0/1</td>
+<td>OPTIONAL</td>
+<td>MANDATORY</td>
+<td>A description of the package. The description MUST be markdown formatted -- this also allows for simple plain text as plain text is itself valid markdown. The first paragraph (up to the first double line break) should be usable as summary information for the package.</td>
 </tr>
 <tr>
-<td><i><b></b></i></td>
-<td></td>
+<td><i><b>keywords</b></i></td>
+<td>List of character strings without length restriction</td>
 <td>0/1</td>
 <td>OPTIONAL</td>
 <td>MANDATORY</td>
-<td></td>
+<td>An array of string keywords characterizing the package, assisting users searching for it in catalogs.</td>
 </tr>
 <tr>
-<td><i><b></b></i></td>
-<td></td>
+<td><i><b>created</b></i></td>
+<td>DateTime</td>
 <td>0/1</td>
 <td>OPTIONAL</td>
 <td>MANDATORY</td>
-<td></td>
+<td>The datetime on which this was created.
+ 
+Note: semantics may vary between publishers -- for some this is the datetime the data was created, for others the datetime the package was created. In CLARITY Data Packages, it refers to the datatime when the data package was created. The datetime must conform to the string formats for datetime as described in RFC3339 (https://tools.ietf.org/html/rfc3339#section-5.6).
+
+Example: { "created": "2018-09-20T23:20:50.52Z" }"</td>
 </tr>
 <tr>
-<td><i><b></b></i></td>
-<td></td>
+<td><i><b>homepage</b></i></td>
+<td>Character string without length restriction</td>
 <td>0/1</td>
 <td>OPTIONAL</td>
-<td>MANDATORY</td>
-<td></td>
+<td>OPTIONAL</td>
+<td>A URL for the home on the web that is related to this data package.</td>
 </tr>
 <tr>
-<td><i><b></b></i></td>
-<td></td>
-<td>0/1</td>
+<td><i><b>sources</b></i></td>
+<td>List of Source objects</td>
+<td>0*</td>
 <td>OPTIONAL</td>
-<td>MANDATORY</td>
-<td></td>
-</tr>
-<tr>
-<td><i><b></b></i></td>
-<td></td>
-<td>0/1</td>
 <td>OPTIONAL</td>
-<td>MANDATORY</td>
-<td></td>
+<td>The raw sources for this data package. 
+It MUST be an array of Source objects. Each Source object MUST have a title and MAY have path and/or email properties.
+
+Example: "sources": [{ "title": "World Bank and OECD", ""path"": "http://data.worldbank.org/indicator/NY.GDP.MKTP.CD" }]"
+</td>
 </tr>
 <tr>
 <td><i><b></b></i></td>
@@ -203,6 +222,58 @@ Note 3: adding versioning to the url (pending)</td>
 <td>OPTIONAL</td>
 <td>MANDATORY</td>
 <td></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+<b>Source object:</b>
+<table>
+<thead>
+<tr>
+<th colspan="3">Attribute</th>
+<th colspan="2">Obligation / Condition</th>
+<th rowspan="2">Description</th>
+</tr>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Multiplicity</th>
+<th>FrictionlessData</th>
+<th>CSIS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><i><b>title</b></i></td>
+<td>Character string without length restriction</td>
+<td>0/1</td>
+<td>OPTIONAL</td>
+<td>MANDATORY</td>
+<td>title of the source (e.g. document or organization name)</td>
+</tr>
+<tr>
+<td><i><b>path</b></i></td>
+<td>Character string without length restriction</td>
+<td>0/1</td>
+<td>OPTIONAL</td>
+<td>MANDATORY</td>
+<td>A url-or-path string, that is a fully qualified HTTP address, or a relative POSIX path (see the url-or-path definition in Data Resource for details).</td>
+</tr>
+<tr>
+<td><i><b>email</b></i></td>
+<td>Character string without length restriction</td>
+<td>0/1</td>
+<td>OPTIONAL</td>
+<td>OPTIONAL</td>
+<td>An email address </td>
 </tr>
 </tbody>
 </table>
