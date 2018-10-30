@@ -393,9 +393,22 @@ Note on semantics: use of the "author" property does not imply that that person 
 <td>OPTIONAL</td>
 <td>A human-readable title</td>
 </tr>
+<tr>
+<td><i><b>price</b></i></td>
+<td>Float</td>
+<td>0/1</td>
+<td>N/A</td>
+<td>MANDATORY</td>
+<td>The price of the data package. If the data package is free, then the value of this parameter MUST be 0.0</td>
+</tr>
+<tr>
+<td><i><b>currency</b></i></td>
+<td>String enumeration</td>
+<td>0/1</td>
+<td>N/A</td>
+<td>MANDATORY</td>
+<td>The currency property of a price is given. It must be one of of the codes listed here: https://www.currency-iso.org/en/home/tables/table-a1.html.
+By default, the currency code is "EUR"</td>
+</tr>
 </tbody>
 </table>
-
-
-* PRICE
-* CURRENCY"
