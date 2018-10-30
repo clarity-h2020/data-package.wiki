@@ -2,7 +2,7 @@
 
 The following is a list of attributes contained in the general part of the descriptor.
 
-<table>
+<table style='font-family:"Courier New", Courier, monospace; font-size:40%'>
 <thead>
 <tr>
 <th colspan="3">Attribute</th>
