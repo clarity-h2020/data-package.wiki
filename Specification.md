@@ -40,11 +40,11 @@ A property reserved for globally unique identifiers.
 A common usage pattern for Data Packages is as a packaging format within the bounds of a system or platform. In these cases, a unique identifier for a package is desired for common data handling workflows, such as updating an existing package. While at the level of the specification, global uniqueness cannot be validated, consumers using the id property MUST ensure identifiers are globally unique.
  
 For the CSIS, we propose to use URLs as a means for ensuring gloabal uniqueness of the data package id. Taking as basis the Identifier String in Data Package Identifier specification (https://frictionlessdata.io/specs/data-package-identifier/#identifier-string), the following examples would be valid data package identifiers :
-<ul>
-<li>A URL that points directly to the datapackage.json file: http://data.myclimateservice.eu/datapackages/clarity-dc4.json
-<li>A URL that points directly to the datapackage: http://github.com/clarity-h2020/datapackages/clarity-dc4 
-<li>A GitHub URL: http://github.com/clarity-h2020/datapackages/clarity-dc4 
-</ul>
+
+* A URL that points directly to the datapackage.json file: http://data.myclimateservice.eu/datapackages/clarity-dc4.json
+* A URL that points directly to the datapackage: http://github.com/clarity-h2020/datapackages/clarity-dc4 
+* A GitHub URL: http://github.com/clarity-h2020/datapackages/clarity-dc4 
+
 
 Note 1: The 4th example provided in https://frictionlessdata.io/specs/data-package-identifier/#identifier-string (i.e., using the name of the dataset in the Core Datasets registry) would not be supported as it is not a URL, although it would be valid to use something like this (as it is a URL): https://datahub.io/core/clarity-dc4/datapackage.json
 
@@ -132,7 +132,7 @@ Example: { "created": "2018-09-20T23:20:50.52Z" }"</td>
 <td>The raw sources for this data package. 
 It MUST be an array of Source objects. Each Source object MUST have a title and MAY have path and/or email properties.
 
-Example: "sources": [{ "title": "World Bank and OECD", ""path"": "http://data.worldbank.org/indicator/NY.GDP.MKTP.CD" }]"
+Example: "sources": [{ "title": "World Bank and OECD", "path": "http://data.worldbank.org/indicator/NY.GDP.MKTP.CD" }]"
 </td>
 </tr>
 <tr>
@@ -177,14 +177,15 @@ The value of the image property MUST be a string pointing to the location of the
 The resources property is required, with at least one resource.
 
 Packaged data resources are described in the resources property of the package descriptor. This property MUST be an array of objects. 
-Each object MUST follow the Data Resource specification (https://frictionlessdata.io/specs/data-resource/) OR the CLARITY extension of the Data Resource specification for concrete resources needed as input for the CSIS (e.g,, Hazard, Exposure, Vulnerability, etc. Maps Resources). 
-See Resources tab (and its extensions) for a detailed list of attributes of the object.
+Each object MUST follow the Data Resource specification (https://frictionlessdata.io/specs/data-resource/) OR the CLARITY extension of the Data Resource specification for concrete resources needed as input for the CSIS (e.g., Hazard, Exposure, Vulnerability, etc. Maps Resources). 
+
+See CLARITY Resources table for a detailed list of attributes of the object.
  
-Note: According to the Data Resource specification () ""A resource MUST contain a property describing the location of the data associated to the resource. The location of resource data MUST be specified by the presence of one (and only one) of these two properties:
+Note1: According to the Data Resource specification: "A resource MUST contain a property describing the location of the data associated to the resource. The location of resource data MUST be specified by the presence of one (and only one) of these two properties:
  * path: for data in files located online or locally on disk.
- * data: for data inline in the descriptor itself.""
+ * data: for data inline in the descriptor itself."
  
-Note: CSIS Data Packages ONLY support resources that describe their location with the ""path"" property. This is to avoid having Data Package descriptors (.json) files bloated with thousands of text lines enconding the data which would make unamageable and unreadable the descriptor. Instead of that, CSIS Data Packages forces to store that data in a file and reference it within the Data Package itself or to a remote location."
+Note2: CLARITY Data Packages ONLY support resources that describe their location with the "path" property. This is to avoid having Data Package descriptors (.json) files bloated with thousands of text lines enconding the data which would make unamageable and unreadable the descriptor. Instead of that, CLARITY Data Packages forces to store that data in a file and reference it within the Data Package itself or to a remote location.
 </td>
 </tr>
 
@@ -247,14 +248,6 @@ Note: CSIS Data Packages ONLY support resources that describe their location wit
 </tr>
 </tbody>
 </table>
-
-
-
-
-
-
-
-
 
 <b>Source object:</b>
 <table>
@@ -362,7 +355,6 @@ Note on semantics: use of the "author" property does not imply that that person 
 </tr>
 </tbody>
 </table>
-
 
 
 <b>License object:</b>
