@@ -136,12 +136,15 @@ Example: "sources": [{ "title": "World Bank and OECD", ""path"": "http://data.wo
 </td>
 </tr>
 <tr>
-<td><i><b></b></i></td>
-<td></td>
-<td>0/1</td>
+<td><i><b>contributors</b></i></td>
+<td>List of Contributor objects</td>
+<td>0*</td>
 <td>OPTIONAL</td>
 <td>MANDATORY</td>
-<td></td>
+<td>The people or organizations who contributed to this Data Package. It MUST be an array. Each entry is a Contributor and MUST be an object. A Contributor MUST have a title property and MAY contain path, email, role and organization properties.
+
+Example: "contributors": [{ "title": "Joe Bloggs", "email": "joe@bloggs.com", "path": "http://www.bloggs.com", "role": "author" }]"
+</td>
 </tr>
 <tr>
 <td><i><b></b></i></td>
@@ -274,6 +277,69 @@ Example: "sources": [{ "title": "World Bank and OECD", ""path"": "http://data.wo
 <td>OPTIONAL</td>
 <td>OPTIONAL</td>
 <td>An email address </td>
+</tr>
+</tbody>
+</table>
+
+
+<b>Contributor object:</b>
+<table>
+<thead>
+<tr>
+<th colspan="3">Attribute</th>
+<th colspan="2">Obligation / Condition</th>
+<th rowspan="2">Description</th>
+</tr>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Multiplicity</th>
+<th>FrictionlessData</th>
+<th>CSIS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><i><b>title</b></i></td>
+<td>Character string without length restriction</td>
+<td>0/1</td>
+<td>OPTIONAL</td>
+<td>MANDATORY</td>
+<td>name/title of the contributor (name for person, name/title of organization)</td>
+</tr>
+<tr>
+<td><i><b>path</b></i></td>
+<td>Character string without length restriction</td>
+<td>0/1</td>
+<td>OPTIONAL</td>
+<td>MANDATORY</td>
+<td>A fully qualified http URL pointing to a relevant location online for the contributor.</td>
+</tr>
+<tr>
+<td><i><b>email</b></i></td>
+<td>Character string without length restriction</td>
+<td>0/1</td>
+<td>OPTIONAL</td>
+<td>OPTIONAL</td>
+<td>An email address</td>
+</tr>
+<tr>
+<td><i><b>role</b></i></td>
+<td>String enumeration</td>
+<td>0/1</td>
+<td>OPTIONAL</td>
+<td>MANDATORY</td>
+<td>A string describing the role of the contributor. It MUST be one of: author, publisher, maintainer, wrangler, and contributor. Defaults to contributor.
+
+Note on semantics: use of the "author" property does not imply that that person was the original creator of the data in the data package - merely that they created and/or maintain the data package. It is common for data packages to "package" up data from elsewhere. The original origin of the data can be indicated with the sources property - see above.</td>
+</tr>
+<tr>
+<td><i><b>organization</b></i></td>
+<td>Character string without length restriction</td>
+<td>0/1</td>
+<td>OPTIONAL</td>
+<td>OPTIONAL</td>
+<td>A string describing the organization this contributor is affiliated to.</td>
 </tr>
 </tbody>
 </table>
