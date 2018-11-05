@@ -127,7 +127,7 @@ Note: what happens if the resource is a raster?
 <tr>
 <td><i><b>bytes</b></i></td>
 <td>Long</td>
-<td0/>1</td>
+<td>0/1</td>
 <td>OPTIONAL</td>
 <td>OPTIONAL</td>
 <td>Size of the file in bytes. 
