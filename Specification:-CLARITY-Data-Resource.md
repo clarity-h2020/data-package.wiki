@@ -164,19 +164,18 @@ Note: this property is not supported in CSIS Data Package Resources.</td>
 <td>MANDATORY</td>
 <td>"Location property for data in files located online or locally on disk (within the Data Package itself).
  
-The path property MUST be a string -- or an array of strings (see ""Data in Multiple Files""). Each string MUST be a ""url-or-path"" string, defined as the following:
+The path property MUST be a string -- or an array of strings (see "Data in Multiple Files"). Each string MUST be a "url-or-path" string, defined as the following:
  * URLs MUST be fully qualified. MUST be using either http or https scheme. (Absence of a scheme indicates MUST be a POSIX path)
  * POSIX paths (unix-style with / as separator) are supported for referencing local files, with the security restraint that they MUST be relative siblings or children of the descriptor. Absolute paths (/) and relative parent paths (../) MUST NOT be used, and implementations SHOULD NOT support these path types.
  
 Examples:
- # fully qualified url
- "path": "http://ex.datapackages.org/big-csv/my-big.csv"
+ * fully qualified url
+   - "path": "http://ex.datapackages.org/big-csv/my-big.csv"
+   - "path": "http://demo.geo-solutions.it/geoserver/tiger/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=tiger:tiger_roads&srsName=EPSG:3857&bbox=40.7,-74,40.8,-73,urn:ogc:def:crs:EPSG:4326&maxFeatures=1"
 
- "path": "http://demo.geo-solutions.it/geoserver/tiger/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=tiger:tiger_roads&srsName=EPSG:3857&bbox=40.7,-74,40.8,-73,urn:ogc:def:crs:EPSG:4326&maxFeatures=1"
-
- # relative path
- # note: this will work both as a relative path on disk and on online
- "path": "data/my-csv.csv"
+ * relative path (note: this will work both as a relative path on disk and on online)
+   - "path": "data/my-csv.csv"
+ 
  
 SECURITY: / (absolute path) and ../ (relative parent path) are forbidden to avoid security vulnerabilities when implementing data package software. These limitations on resource path ensure that resource paths only point to files within the data package directory and its subdirectories. This prevents data package software being exploited by a malicious user to gain unintended access to sensitive information.
  
