@@ -7,8 +7,15 @@ Access to the online Data Package Builder https://csis.myclimateservice.eu/node/
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image001.png[image001]
 
 i) create directly the data package from scratch (https://csis.myclimateservice.eu/node/add/data_package/simplifieddatapackage) by providing all necessary information at data package level and then add/create individual resources (datasets) to it or
-ii) create the individual resources (https://csis.myclimateservice.eu/node/add/data_package_metadata/simplifieddatapackage) and then go to i). Either approach is valid, however in this guide we will be following approach i) as this is what someone who is new to data packages would be following.
+ii) create the individual resources (https://csis.myclimateservice.eu/node/add/data_package_metadata/simplifieddatapackage) and then go to i). 
 
-
+Either approach is valid, however in this guide we will be following approach i) as this is what someone who is new to data packages would be following.
 
 Let's start!
+
+After clicking the link https://csis.myclimateservice.eu/node/add/data_package/simplifieddatapackage you should be presented with the following form asking for the minimum information describing the data package that is being created
+
+image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image002.png
+
+name: A short (and preferably human-readable) name of the package. This MUST be lower-case and contain only alphanumeric characters along with ".", "_" or "-" characters. E.g., dc1-naples-data-package
+
