@@ -1,3 +1,9 @@
 The following guide describes how to use the online Data Package Builder, which supports users creating CLARITY-compatible data packages with data necessary to carry out studies in the https://csis.myclimateservice.eu[CSIS].
 
 There are two versions of the online Data Package Builder, one allowing the user to describe a data package in full detail according to the properties defined in the https://github.com/clarity-h2020/data-package[specification] and, a simplified version requesting the minimum list of properties necessary for creating a valid and usable data package for the CSIS. This guide focuses on the latter.
+
+Access to the online Data Package Builder https://csis.myclimateservice.eu/node/add-list/simplifieddatapackage [here], with two possibilities presented to the user: i) create directly the data package from scratch () by providing all necessary information at data package level and then add/create individual resources (datasets) to it or ii) create the individual resources () and then go to i). Either approach is valid, however in this guide we will be following approach i) as this is what someone who is new to data packages would be following.
+
+
+
+Let's start!
