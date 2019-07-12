@@ -13,9 +13,11 @@ Either approach is valid, however in this guide we will be following approach i)
 
 Let's start!
 
-After clicking the link https://csis.myclimateservice.eu/node/add/data_package/simplifieddatapackage you should be presented with the following form asking for the minimum information describing the data package that is being created
+After clicking the link https://csis.myclimateservice.eu/node/add/data_package/simplifieddatapackage you should be presented with a form asking for the minimum information describing the data package that is being created.
+
+* name: A short (and preferably human-readable) name of the package. This MUST be lower-case and contain only alphanumeric characters along with ".", "_" or "-" characters. E.g., dc1-naples-data-package
+
+* title: 
 
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image002.png[image002]
-
-name: A short (and preferably human-readable) name of the package. This MUST be lower-case and contain only alphanumeric characters along with ".", "_" or "-" characters. E.g., dc1-naples-data-package
 
