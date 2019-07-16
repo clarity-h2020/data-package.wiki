@@ -80,3 +80,10 @@ image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/imag
 
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image014.png[image014]
 
+In our example, for the heat wave duration index the following tags were indicated:
+** **eu-gl** (in which step(s) of the EU-GL methodology is this resource being used): "Hazard Characterization"
+** **resource type:** hazard-index
+** **hazards**: heat-wave
+** **hazard index**: heat-wave-duration
+** **emissions scenario:** early-response (rcp 2.6)
+** **service type:** ogc:wcs (as seen above, the hazard index data is offered via a OGC WCS)
