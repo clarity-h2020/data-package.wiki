@@ -92,6 +92,7 @@ In our example, for the heat wave duration index the following tags were indicat
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image015.png[image015]
 
 * **references**: A part from all the data already provided, it is possible to indicate further references related to this specific resource.
+
 Thus, for instance, in the case of our example resource, data is provided through an OGC WCS service, however, in order for the CSIS to be able to render it is necessary to include a link to the OGC WMS service that offers the data in the form of a map (https://clarity.meteogrid.com/geoserver/wms?service=WMS&version=1.1.0&request=GetMap&layers=europe:HI_Tx75p-consecutive-max_rcp26_20110101-20401231&bbox=2145500,982500,6606000,57065000&width=725&height=768&srs=EPSG:3035&format=image/png)
 
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image016.png[image016]
