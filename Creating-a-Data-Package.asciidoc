@@ -23,3 +23,9 @@ After clicking the link https://csis.myclimateservice.eu/node/add/data_package/s
 
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image002.png[image002]
 
+* **contributors**: The people or organizations who contributed to create this data package. The user can select already predefined contributors or create a new contributor entry in the system. When creating a new contributor, it MUST have a name, email and role property and MAY have additionally the organization's name and url.
+
+image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image003.png[image003]
+
+image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image004.png[image004]
+
