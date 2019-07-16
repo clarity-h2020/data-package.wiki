@@ -2,7 +2,7 @@ The following guide describes how to use the online Data Package Builder, which 
 
 There are two versions of the online Data Package Builder, one allowing the user to describe a data package in full detail according to the properties defined in the https://github.com/clarity-h2020/data-package[specification] and, a simplified version requesting the minimum list of properties necessary for creating a valid and usable data package for the CSIS. This guide focuses on the latter.
 
-Access to the online Data Package Builder https://csis.myclimateservice.eu/node/add-list/simplifieddatapackage [here], with two possibilities presented to the user: 
+Access to the online Data Package Builder https://csis.myclimateservice.eu/node/add-list/simplifieddatapackage[here], with two possibilities presented to the user: 
 
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image001.png[image001]
 
@@ -17,9 +17,9 @@ Note: For the sake of exemplifying the usage of this online form, we will be usi
 
 After clicking the link https://csis.myclimateservice.eu/node/add/data_package/simplifieddatapackage you should be presented with a form asking for the minimum information describing the data package that is being created.
 
-* name: A short (and preferably human-readable) name of the package. This MUST be lower-case and contain only alphanumeric characters along with ".", "_" or "-" characters. E.g., dc1-naples-data-package
-
-* title: 
+* title: A short and human-readable title of the data package.
+* description: A human-readable description of the data package. Note: the description MUST be markdown formatted -- this also allows for simple plain text as plain text is itself valid markdown. The first paragraph (up to the first double line break) should be usable as summary information for the package.
+* keywords: string keywords characterizing the data package, assisting users searching for it in catalogs. Enter multiple keywords by separating them with a comma. While typing you will get suggestions. E.g., heat-wave, naples, population, etc.
 
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image002.png[image002]
 
