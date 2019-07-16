@@ -78,7 +78,7 @@ image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/imag
 
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image013.png[image013]
 
-* **tags:** List of "tags" that provide further information about the purpose of this resource and how to be used by the CSIS.
+* **tags:** List of "tags" that provides further information about the purpose of this resource and how to be used by the CSIS. This property is MANDATORY and at least one tag MUST be selected. Depending on the type of resource being described a set of tags should be added, typically from the eu-gl, resource-type, hazards and service-type tabs.
 
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image014.png[image014]
 
