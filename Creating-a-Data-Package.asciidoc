@@ -87,3 +87,4 @@ In our example, for the heat wave duration index the following tags were indicat
 * hazard index: heat-wave-duration
 * emissions scenario: early-response (rcp 2.6)
 * service type: ogc:wcs (as seen above, the hazard index data is offered via a OGC WCS)
+. service type
