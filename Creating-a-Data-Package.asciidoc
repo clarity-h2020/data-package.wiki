@@ -54,6 +54,8 @@ image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/imag
 In addition, we must provide also the identifier of the dataset in the CKAN (**CKAN ID**) instance available in CLARITY (e.g., for the https://ckan.myclimateservice.eu/dataset/microclimate-simulation-baseline-tabakfabrik resource in CKAN, this field should be "microclimate-simulation-baseline-tabakfabrik"). If this resource isn't described in CLARITY CKAN repository yet, please add a description to https://ckan.myclimateservice.eu
 
 * **path:** Location property for data in files located online. Examples of possible links to the data:
-** http://ex.datapackages.org/big-csv/my-big.csv
-** http://demo.geo-solutions.it/geoserver/tiger/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=tiger:tiger_roads&srsName=EPSG:3857&bbox=40.7,-74,40.8,-73,urn:ogc:def:crs:EPSG:4326&maxFeatures=1
-** sftp://clarityftp@w.x.y.z/clarityftp/europe/population/population_naples_age_groups_500_LAEA.zip
+http://ex.datapackages.org/big-csv/my-big.csv, http://demo.geo-solutions.it/geoserver/tiger/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=tiger:tiger_roads&srsName=EPSG:3857&bbox=40.7,-74,40.8,-73,urn:ogc:def:crs:EPSG:4326&maxFeatures=1 or sftp://clarityftp@w.x.y.z/clarityftp/europe/population/population_naples_age_groups_500_LAEA.zip
+
+In our case, the heat wave duration index is served through an OGC WCS: https://clarity.meteogrid.com/geoserver/wcs?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=europe:HI_Tx75p-consecutive-max_rcp26_20110101-20401231&FORMAT=geotiff&boundingbox=2145500,982500,6606000,5706500,urn:ogc:def:crs:EPSG::3035
+
+image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image009.png[image009]
