@@ -31,3 +31,14 @@ When creating a new contributor, it MUST have a name, email and role property an
 
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image004.png[image004]
 
+* **licenses:** The license(s) under which the data package (as a whole) is provided.
+The lincense(s) described at data package level should be the most restrictive (and compatible) with respect to the lincese(s) contained in the various resources.
+This property is not legally binding and does not guarantee the package is licensed under the terms defined in this property.
+
+image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image005.png[image005]
+
+* **resources:** A list of resources that make part of this data package. A valid data package MUST contain at least one resource.
+
+image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image006.png[image006]
+
+The user can select already predefined resources (with European coverage that can be used in other data packages) or create a new resource entry in the system and add it to the data package.
