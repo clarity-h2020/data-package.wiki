@@ -59,3 +59,11 @@ http://ex.datapackages.org/big-csv/my-big.csv, http://demo.geo-solutions.it/geos
 In our case, the heat wave duration index is served through an OGC WCS: https://clarity.meteogrid.com/geoserver/wcs?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=europe:HI_Tx75p-consecutive-max_rcp26_20110101-20401231&FORMAT=geotiff&boundingbox=2145500,982500,6606000,5706500,urn:ogc:def:crs:EPSG::3035
 
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image009.png[image009]
+
+* **sources:** The raw sources for this resource, that is, the list of sources that were used to create this resource.
+
+image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image010.png[image010]
+
+In this case, the data used to create the hazard index comes from EURO-CORDEX.
+
+image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image011.png[image011]
