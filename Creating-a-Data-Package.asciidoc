@@ -7,9 +7,9 @@ Access to the online Data Package Builder https://csis.myclimateservice.eu/node/
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image001.png[image001]
 
 i) create directly the data package from scratch (https://csis.myclimateservice.eu/node/add/data_package/simplifieddatapackage) by providing all necessary information at data package level and then add/create individual resources (datasets) to it or
-ii) create the individual resources (https://csis.myclimateservice.eu/node/add/data_package_metadata/simplifieddatapackage) and then go to i). 
+ii) create the individual resources (https://csis.myclimateservice.eu/node/add/data_package_metadata/simplifieddatapackage) and then go to 1). 
 
-Either approach is valid, however in this guide we will be following approach i) as this is what someone who is new to data packages would be following.
+Either approach is valid, however in this guide we will be following approach 1) as this is what someone who is new to data packages would be following.
 
 Let's start!
 
