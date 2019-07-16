@@ -17,9 +17,9 @@ Note: For the sake of exemplifying the usage of this online form, we will be usi
 
 After clicking the link https://csis.myclimateservice.eu/node/add/data_package/simplifieddatapackage you should be presented with a form asking for the minimum information describing the data package that is being created.
 
-* title: A short and human-readable title of the data package.
-* description: A human-readable description of the data package. Note: the description MUST be markdown formatted -- this also allows for simple plain text as plain text is itself valid markdown. The first paragraph (up to the first double line break) should be usable as summary information for the package.
-* keywords: string keywords characterizing the data package, assisting users searching for it in catalogs. Enter multiple keywords by separating them with a comma. While typing you will get suggestions. E.g., heat-wave, naples, population, etc.
+* **title**: A short and human-readable title of the data package.
+* **description**: A human-readable description of the data package. Note: the description MUST be markdown formatted -- this also allows for simple plain text as plain text is itself valid markdown. The first paragraph (up to the first double line break) should be usable as summary information for the package.
+* **keywords**: string keywords characterizing the data package, assisting users searching for it in catalogs. Enter multiple keywords by separating them with a comma. While typing you will get suggestions. E.g., heat-wave, naples, population, etc.
 
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image002.png[image002]
 
