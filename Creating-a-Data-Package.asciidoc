@@ -76,3 +76,7 @@ image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/imag
 
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image013.png[image013]
 
+* **tags:** List of "tags" that provide further information about the purpose of this resource and how to be used by the CSIS.
+
+image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image014.png[image014]
+
