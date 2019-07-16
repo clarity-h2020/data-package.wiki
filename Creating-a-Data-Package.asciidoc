@@ -13,6 +13,8 @@ Either approach is valid, however in this guide we will be following approach i)
 
 Let's start!
 
+Note: For the sake of exemplifying the usage of this online form, we will be using the following dataset: https://ckan.myclimateservice.eu/dataset/heat-wave-duration/resource/40a02cdb-1bf8-418b-98f9-59df19962b05[Heat wave duration 2011-2040 RCP2.6]
+
 After clicking the link https://csis.myclimateservice.eu/node/add/data_package/simplifieddatapackage you should be presented with a form asking for the minimum information describing the data package that is being created.
 
 * name: A short (and preferably human-readable) name of the package. This MUST be lower-case and contain only alphanumeric characters along with ".", "_" or "-" characters. E.g., dc1-naples-data-package
