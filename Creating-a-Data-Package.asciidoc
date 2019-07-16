@@ -32,7 +32,7 @@ When creating a new contributor, it MUST have a name, email and role property an
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image004.png[image004]
 
 * **licenses:** The license(s) under which the data package (as a whole) is provided.
-The lincense(s) described at data package level should be the most restrictive (and compatible) with respect to the lincese(s) contained in the various resources.
+The license(s) described at data package level should be the most restrictive (and compatible) with respect to the license(s) contained in the various resources.
 This property is not legally binding and does not guarantee the package is licensed under the terms defined in this property.
 
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image005.png[image005]
