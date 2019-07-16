@@ -71,3 +71,8 @@ image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/imag
 * **contributors:** Similarly to the contributors in the data package, the list of persons or organizations that contributed to the preparation of this resource.
 
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image012.png[image012]
+
+* **licenses:** Similarly to the licenses in the data package, the list licenses that apply to this specific resource. If the resource has no license defined by its creator or it is unknown at this moment, please select "Undefined".
+
+image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image013.png[image013]
+
