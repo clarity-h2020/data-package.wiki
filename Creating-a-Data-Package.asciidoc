@@ -47,8 +47,8 @@ image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/imag
 
 In this tutorial, we are going to add a new resource to the data package. E.g., https://ckan.myclimateservice.eu/dataset/heat-wave-duration/resource/40a02cdb-1bf8-418b-98f9-59df19962b05[Heat wave duration 2011-2040 RCP2.6]
 
-As in the case of the data package, we MUST provide a title a description for each resource. 
+As in the case of the data package, we MUST provide a **title** and a **description** for each resource. 
 
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image008.png[image008]
 
-In addition, we must provide also the identifier of the dataset in the CKAN instance available in CLARITY (e.g., for the https://ckan.myclimateservice.eu/dataset/microclimate-simulation-baseline-tabakfabrik resource in CKAN, this field should be "microclimate-simulation-baseline-tabakfabrik"). If this resource isn't described in CLARITY CKAN repository yet, please add a description to https://ckan.myclimateservice.eu/
+In addition, we must provide also the identifier of the dataset in the CKAN (**CKAN ID**) instance available in CLARITY (e.g., for the https://ckan.myclimateservice.eu/dataset/microclimate-simulation-baseline-tabakfabrik resource in CKAN, this field should be "microclimate-simulation-baseline-tabakfabrik"). If this resource isn't described in CLARITY CKAN repository yet, please add a description to https://ckan.myclimateservice.eu
