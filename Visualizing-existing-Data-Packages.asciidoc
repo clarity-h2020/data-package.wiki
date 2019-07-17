@@ -1,0 +1,13 @@
+Previous to start creating data packages and/or resources it might be worth for the user to first check whether there are data packages/resources already that fit his/her requirements so they can be added directly to the new data package.
+
+In order to check this, users have under their profile page a tab called “My content” (..../user/[USERID]/content), which lists all data packages and resources that they created previously.
+
+image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image017.png[image017]
+
+In addition, the system provides a maintenance view that provides an broader overview of all the existing data packages and resources available as shown below.
+
+image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image018.png[image018]
+
+image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image019.png[image019]
+
+image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image020.png[image020]
