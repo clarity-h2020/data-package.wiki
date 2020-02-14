@@ -1,19 +1,42 @@
-Template Resources are [Data Package Resources](https://github.com/clarity-h2020/data-package/wiki/Creating-a-Data-Package#resources) that contain *multiple* [references(service paths)](https://github.com/clarity-h2020/data-package/wiki/Creating-a-Data-Package#references) with parametrisable URIs. This means, URIs of such resources contain variables like `${time_period}` that are replaced by actual values taken from the *selected scenario* in CSIS:
+Template Resources are [Data Package Resources](https://github.com/clarity-h2020/data-package/wiki/Creating-a-Data-Package#resources) that contain one **or more** [references(service paths)](https://github.com/clarity-h2020/data-package/wiki/Creating-a-Data-Package#references) with parametrisable URLs. This means, URLs of such resources contain variables like `${time_period}` that are replaced by actual values taken from the *selected scenario* in CSIS:
 
 ![grafik](https://user-images.githubusercontent.com/1788226/74533188-494d0e80-4f31-11ea-8fcf-84f351a9b942.png)
 
-Instead of creating distinct resources for each time period and emissions scenario, only one *Template* Resources with URI parameters `${time_period}` and `${emissions_scenario}` has to be created.
+Instead of creating distinct resources for each time period and emissions scenario, only one *Template* Resources with URL parameters `${time_period}` and `${emissions_scenario}` has to be created.
 
-The Template Resource [Consecutive wet-days ](https://csis.myclimateservice.eu/node/2197/) for example, contains **two** references: one for [ENSMEAN](https://csis.myclimateservice.eu/node/2318) and for [ENSSTD](https://csis.myclimateservice.eu/node/2319). Additionally, those references contains template URIs with variables for `${emissions_scenario}` and `${time_period}`. The template URI of [Consecutive wet days ENSMEAN](https://csis.myclimateservice.eu/node/2318) looks like:
+The Template Resource [Consecutive wet-days ](https://csis.myclimateservice.eu/node/2197/) for example, contains **two** references: one for [ENSMEAN](https://csis.myclimateservice.eu/node/2318) and for [ENSSTD](https://csis.myclimateservice.eu/node/2319). Note that the [download paths](https://github.com/clarity-h2020/data-package/wiki/Creating-a-Data-Package#path) property of the resource are **not** interpreted by CSIS visualisation components like [Map](https://github.com/clarity-h2020/map-component) and [Table](https://github.com/clarity-h2020/simple-table-component), only the *references* are recognized by those components. The reason for this is, that only references contain a `type` property, which tells the visualisation component how to handle the response (data obtain from a web service) of the requested reference URL. The reason for the distinction between *paths* and references* is explained in [this issue](https://github.com/clarity-h2020/data-package/issues/27#issuecomment-514593973). For the end users creating new Data Packages and Resources it's mainly import to know that data that shall directly be visualised in CSIS tables, maps, etc. must be publicly accessible, e.g. from a WMS, via *references* URLs.
+
+![grafik](https://user-images.githubusercontent.com/1788226/74540422-0a728500-4f40-11ea-9f78-815efa3b5ecc.png)
+
+The two references mentioned above contain the actual template URLs with variables for `${emissions_scenario}` and `${time_period}`. The template URL of reference [Consecutive wet days ENSMEAN](https://csis.myclimateservice.eu/node/2318) looks like:
 
 ![grafik](https://user-images.githubusercontent.com/1788226/74535629-84057580-4f36-11ea-8d16-45c3e4377a8f.png)
 
-The property `type = @mapview:ogc:wms` indicates, that this particular URI is understood by the [Map Component](https://github.com/clarity-h2020/map-component), thus a respective layer will be shown on the map. Variables in the URI are replaced by the respective values (e.g. `time_period = 20110101-20401231`) taken from the *selected scenario*.
+The property `type = @mapview:ogc:wms` indicates, that this particular URI is understood by the [Map Component](https://github.com/clarity-h2020/map-component), thus a respective layer will be shown on the map. Variables in the URI are replaced by the respective values (e.g. `time_period = 19710101-20001231` and `emissions_scenario = historical`) taken from the *selected scenario*:
 
-So why is `ENSMEAN` and `ENSSTD` and not part of the template URI, e.g. by including a third variable `{$ensemble}`? 
+> **Currently selected Study scenario: Baseline Scenario, Frequent** 
+> * Time Period: 1971 to 2000 (historical) 
+> * Emissions Scenario: Historical 
+> * Event Frequency: Frequent (yearly) 
+> * Study Variant: no Adaptation Options 
+
+Accordingly, the template URL `...?service=WMS&version=1.1.0&request=GetMap&layers=europe:PI_consecutive-wet-days_${emissions_scenario}_${time_period}_ensstd&srs=EPSG%3A3035&format=image/png%3B%20mode%3D8bit` of [Consecutive wet days ENSMEAN](https://csis.myclimateservice.eu/node/2318) is parametrised as layer URL:
+
+![grafik](https://user-images.githubusercontent.com/1788226/74539757-df3b6600-4f3e-11ea-8ff9-a308c47dd8e7.png)
+
+But why is `ENSMEAN` and `ENSSTD` and not part of the template URI, e.g. by including a third variable `{$ensemble}`? The reason is, that it is not part of the *scenario definition*. A scenario consist currently of the following variables and supported values:
+
+variable   name | variable values
+-- | --
+STUDY_VARIANT | BASELINE'
+TIME_PERIOD | Baseline', '20110101-20401231', '20410101-20701231', '20710101-21001231'
+EMISSIONS_SCENARIO | Baseline', 'rcp26', 'rcp45', 'rcp85'
+EVENT_FREQUENCY | 'Rare', 'Occasional', 'Frequent'
+
+Both variable names and values are fixed, supporting new variables is currently not foreseen. While it *is* theoretically possible to [use different *values*](https://github.com/clarity-h2020/csis-helpers-module/issues/14#issuecomment-535830997), it is not recommended, though.
 
 
-By defining one Template Resources, map layers for 
+
 
 
 
