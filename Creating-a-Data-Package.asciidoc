@@ -17,13 +17,15 @@ Note: For the sake of exemplifying the usage of this online form, we will be usi
 
 After clicking the link https://csis.myclimateservice.eu/node/add/data_package/simplifieddatapackage you should be presented with a form asking for the minimum information describing the data package that is being created.
 
-* **title**: A short and human-readable title of the data package.
+### **title**: 
+A short and human-readable title of the data package.
 * **description**: A human-readable description of the data package. Note: the description MUST be markdown formatted -- this also allows for simple plain text as plain text is itself valid markdown. The first paragraph (up to the first double line break) should be usable as summary information for the package.
 * **keywords**: string keywords characterizing the data package, assisting users searching for it in catalogs. Enter multiple keywords by separating them with a comma. While typing you will get suggestions. E.g., heat-wave, naples, population, etc.
 
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image002.png[image002]
 
-* **contributors**: The people or organizations who contributed to create this data package. The user can select already predefined contributors or create a new contributor entry in the system. 
+### **contributors**: 
+The people or organizations who contributed to create this data package. The user can select already predefined contributors or create a new contributor entry in the system. 
 
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image003.png[image003]
 
@@ -31,13 +33,15 @@ When creating a new contributor, it MUST have a name, email and role property an
 
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image004.png[image004]
 
-* **licenses:** The license(s) under which the data package (as a whole) is provided.
+### **licenses:** 
+The license(s) under which the data package (as a whole) is provided.
 The license(s) described at data package level should be the most restrictive (and compatible) with respect to the license(s) contained in the various resources.
 This property is not legally binding and does not guarantee the package is licensed under the terms defined in this property.
 
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image005.png[image005]
 
-* **resources:** A list of resources that make part of this data package. A valid data package MUST contain at least one resource.
+### **resources:** 
+A list of resources that make part of this data package. A valid data package MUST contain at least one resource.
 
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image006.png[image006]
 
@@ -53,7 +57,8 @@ image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/imag
 
 In addition, we must provide also the identifier of the dataset in the CKAN (**CKAN ID**) instance available in CLARITY (e.g., for the https://ckan.myclimateservice.eu/dataset/microclimate-simulation-baseline-tabakfabrik resource in CKAN, this field should be "microclimate-simulation-baseline-tabakfabrik"). If this resource isn't described in CLARITY CKAN repository yet, please add a description to https://ckan.myclimateservice.eu
 
-* **path:** Location property for data in files located online. Examples of possible links to the data:
+#### **path:** 
+Location property for data in files located online. Examples of possible links to the data:
 
 ** http://ex.datapackages.org/big-csv/my-big.csv, http://demo.geo-solutions.it/geoserver/tiger/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=tiger:tiger_roads&srsName=EPSG:3857&bbox=40.7,-74,40.8,-73,urn:ogc:def:crs:EPSG:4326&maxFeatures=1
 ** sftp://clarityftp@w.x.y.z/clarityftp/europe/population/population_naples_age_groups_500_LAEA.zip
@@ -62,7 +67,8 @@ In our case, the heat wave duration index is served through an OGC WCS: https://
 
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image009.png[image009]
 
-* **sources:** The raw sources for this resource, that is, the list of sources that were used to create this resource.
+#### **sources:** 
+The raw sources for this resource, that is, the list of sources that were used to create this resource.
 
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image010.png[image010]
 
@@ -70,15 +76,18 @@ In this case, the data used to create the hazard index comes from EURO-CORDEX.
 
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image011.png[image011]
 
-* **contributors:** Similarly to the contributors in the data package, the list of persons or organizations that contributed to the preparation of this resource.
+#### **contributors:** 
+Similarly to the contributors in the data package, the list of persons or organizations that contributed to the preparation of this resource.
 
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image012.png[image012]
 
-* **licenses:** Similarly to the licenses in the data package, the list licenses that apply to this specific resource. If the resource has no license defined by its creator or it is unknown at this moment, please select "Undefined".
+#### **licenses:** 
+Similarly to the licenses in the data package, the list licenses that apply to this specific resource. If the resource has no license defined by its creator or it is unknown at this moment, please select "Undefined".
 
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image013.png[image013]
 
-* **tags:** List of "tags" that provides further information about the purpose of this resource and how to be used by the CSIS. This property is MANDATORY and at least one tag MUST be selected. Depending on the type of resource being described a set of tags should be added, typically from the eu-gl, resource-type, hazards and service-type tabs.
+#### **tags:** 
+List of "tags" that provides further information about the purpose of this resource and how to be used by the CSIS. This property is MANDATORY and at least one tag MUST be selected. Depending on the type of resource being described a set of tags should be added, typically from the eu-gl, resource-type, hazards and service-type tabs.
 
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image014.png[image014]
 
@@ -93,7 +102,8 @@ In our example, for the heat wave duration index the following tags were indicat
 
 image::https://github.com/clarity-h2020/data-package/raw/master/wiki/images/image015.png[image015]
 
-* **references**: A part from all the data already provided, it is possible to indicate further references related to this specific resource.
+#### **references**: 
+A part from all the data already provided, it is possible to indicate further references related to this specific resource.
 
 Thus, for instance, in the case of our example resource, data is provided through an OGC WCS service, however, in order for the CSIS to be able to render it is necessary to include a link to the OGC WMS service that offers the data in the form of a map (https://clarity.meteogrid.com/geoserver/wms?service=WMS&version=1.1.0&request=GetMap&layers=europe:HI_Tx75p-consecutive-max_rcp26_20110101-20401231&bbox=2145500,982500,6606000,57065000&width=725&height=768&srs=EPSG:3035&format=image/png)
 
