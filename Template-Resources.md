@@ -10,6 +10,8 @@ The Template Resource [Consecutive wet-days ](https://csis.myclimateservice.eu/n
 
 The property `type = @mapview:ogc:wms` indicates, that this particular URI is understood by the [Map Component](https://github.com/clarity-h2020/map-component), thus a respective layer will be shown on the map. Variables in the URI are replaced by the respective values (e.g. `time_period = 20110101-20401231`) taken from the *selected scenario*.
 
+So why is `ENSMEAN` and `ENSSTD` and not part of the template URI, e.g. by including a third variable `{$ensemble}`? 
+
 
 By defining one Template Resources, map layers for 
 
