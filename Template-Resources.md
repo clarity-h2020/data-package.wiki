@@ -33,7 +33,18 @@ TIME_PERIOD | Baseline', '20110101-20401231', '20410101-20701231', '20710101-210
 EMISSIONS_SCENARIO | Baseline', 'rcp26', 'rcp45', 'rcp85'
 EVENT_FREQUENCY | 'Rare', 'Occasional', 'Frequent'
 
-Both variable names and values are fixed, supporting new variables is currently not foreseen. While it *is* theoretically possible to [use different *values*](https://github.com/clarity-h2020/csis-helpers-module/issues/14#issuecomment-535830997), it is not recommended, though.
+Both variable names and values are fixed, supporting new variables is currently not foreseen. While it *is* theoretically possible to [use different *values*](https://github.com/clarity-h2020/csis-helpers-module/issues/14#issuecomment-535830997), it is not recommended, though. Such ambiguities should be resolved at the level of the original data source, e.g. by aligning the resource name and service request parameters (e.g. WMS getMap `layers` query parameter) to variable values of the ["Variables" Taxonomy](https://csis.myclimateservice.eu/admin/structure/taxonomy/manage/dp_variables/overview).
+
+**Important:** Variable names and respective values that shall be supported by the Template Resource have to be included as *tags* in the resource meta-data, in order to let CSIS visualisation components properly substitute `${variable}` placeholders in the request URL. When creating or editing a Resource, the respective existing tags from the ["Variables" Taxonomy](https://csis.myclimateservice.eu/admin/structure/taxonomy/manage/dp_variables/overview) have to be added as shown in the list below (screenshot from resource edition form in CSIS) :
+
+![grafik](https://user-images.githubusercontent.com/1788226/74634683-a977c680-5164-11ea-932f-771903e92586.png)
+
+In the list above, The tags for variables are 
+
+- Format: `${variable}`: `value` *([Meaning](https://csis.myclimateservice.eu/admin/structure/taxonomy/manage/dp_variable_meanings/overview))*
+- Example: e.g. `time_period`: `19710101-20001231` *(Time Period: 1971 to 2000 (historical))* 
+
+*Meaning* workaround for that the time_period 1971 to 2000 (historical) values `19710101-20001231` others as `Baseline`. 
 
 
 
