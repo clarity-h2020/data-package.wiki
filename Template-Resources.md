@@ -6,7 +6,7 @@ As the name suggests, scenario based resource parametrisation does only work in 
 
 ![grafik](https://user-images.githubusercontent.com/1788226/74533188-494d0e80-4f31-11ea-8fcf-84f351a9b942.png)
 
-Instead of creating distinct resources for each possible combination of the scenario parameters like time period and emissions scenario, only one *Template* Resources with an URL that contains the predefined scenario parameters (e.g. `${time_period}`, `${emissions_scenario}`, ...)  has to be created. More precisely, a resource that contains at least one reference that contains a template URL. In fact, one resource can be assigned multiple template URLs by means of the so called *references*.
+Instead of creating distinct resources for each possible combination of the scenario parameters like time period and emissions scenario, only one *Template* Resources with an URL that contains *placeholders* (`$parameter_name`) the predefined scenario parameters (e.g. `${time_period}`, `${emissions_scenario}`, ...)  has to be created. More precisely, a resource that contains at least one reference that contains a template URL. In fact, one resource can be assigned multiple template URLs by means of the so called *references*.
 
 The Template Resource [Consecutive wet-days ](https://csis.myclimateservice.eu/node/2197/) for example, contains **two** references: one for [ENSMEAN](https://csis.myclimateservice.eu/node/2318) and for [ENSSTD](https://csis.myclimateservice.eu/node/2319). Note that the [download paths](https://github.com/clarity-h2020/data-package/wiki/Creating-a-Data-Package#path) property of the resource are **not** interpreted by CSIS visualisation components like [Map](https://github.com/clarity-h2020/map-component) and [Table](https://github.com/clarity-h2020/simple-table-component), only the *references* are recognized by those components. The reason for this is, that only references contain a `type` property, which tells the visualisation component how to handle the response (data obtain from a web service) of the requested reference URL. The reason for the distinction between *paths* and references* is explained in [this issue](https://github.com/clarity-h2020/data-package/issues/27#issuecomment-514593973). For the end users creating new Data Packages and Resources it's mainly import to know that data that shall directly be visualised in CSIS tables, maps, etc. must be publicly accessible, e.g. from a WMS, via *references* URLs.
 
@@ -48,9 +48,13 @@ In the list above, the tags for supported variables are rendered as follows:
 - Format: `${variable}`: `value` *([Meaning](https://csis.myclimateservice.eu/admin/structure/taxonomy/manage/dp_variable_meanings/overview))*
 - Example: e.g. `time_period`: `19710101-20001231` *(Time Period: 1971 to 2000 (historical))* 
 
-*Meaning* is a workaround to resolve ambiguity that could not resolved at the level of the original actual dataset, e.g. by chaining the resource URL. In some original dataset URL, the time period '1971 to 2000 (historical)' is represented by `19710101-20001231` in others as `Baseline`. 
+*Meaning* is only a workaround to resolve ambiguity that could not resolved at the level of the original actual dataset, e.g. by chaining the resource URL. In some original dataset URL, the time period '1971 to 2000 (historical)' is represented by `19710101-20001231` in others as `Baseline`. 
+
+Also important to note is, that Template Resources can only be visualised, e.g. as map layer, in the context of a study that that at least one scenario defined. 
 
 ### Parameter-based resource expansion
+
+Parameter-based resource expansion does not need a scenario. It is currently supported by the Map Component only. Basically, this feature can be used to create *n* map layer from one Template Resource. Unless Scenario based resource parametrisation, which will only create **one** parametrised map layer where the parameter values are taken from the *selected scenario*, Parameter-based resource expansion creates map layer *for all possible combinations* of parameters and their values. This is a powerful feature but as the number of parameters and allowed values resource URl increases,  quickly fill up 
 
 
 
