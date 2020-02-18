@@ -8,7 +8,7 @@ As the name suggests, scenario based resource parametrisation does only work in 
 
 Instead of creating distinct resources for each possible combination of the scenario parameters like time period and emissions scenario, only one *Template* Resources with an URL that contains *placeholders* (`$parameter_name`) the predefined scenario parameters (e.g. `${time_period}`, `${emissions_scenario}`, ...)  has to be created. More precisely, a resource that contains at least one reference that contains a template URL. In fact, one resource can be assigned multiple template URLs by means of the so called *references*.
 
-The Template Resource [Consecutive wet-days ](https://csis.myclimateservice.eu/node/2197/) for example, contains **two** references: one for [ENSMEAN](https://csis.myclimateservice.eu/node/2318) and for [ENSSTD](https://csis.myclimateservice.eu/node/2319). Note that the [download paths](https://github.com/clarity-h2020/data-package/wiki/Creating-a-Data-Package#path) property of the resource are **not** interpreted by CSIS visualisation components like [Map](https://github.com/clarity-h2020/map-component) and [Table](https://github.com/clarity-h2020/simple-table-component), only the *references* are recognized by those components. The reason for this is, that only references contain a `type` property, which tells the visualisation component how to handle the response (data obtain from a web service) of the requested reference URL. The reason for the distinction between *paths* and references* is explained in [this issue](https://github.com/clarity-h2020/data-package/issues/27#issuecomment-514593973). For the end users creating new Data Packages and Resources it's mainly import to know that data that shall directly be visualised in CSIS tables, maps, etc. must be publicly accessible, e.g. from a WMS, via *references* URLs.
+The Template Resource [Consecutive wet-days ](https://csis.myclimateservice.eu/node/2197/) for example, contains **two** references: one for [ENSMEAN](https://csis.myclimateservice.eu/node/2318) and for [ENSSTD](https://csis.myclimateservice.eu/node/2319). Note that the [download paths](https://github.com/clarity-h2020/data-package/wiki/Creating-a-Data-Package#path) property of the resource are **not** interpreted by CSIS visualisation components like [Map](https://github.com/clarity-h2020/map-component) and [Table](https://github.com/clarity-h2020/simple-table-component), only the *references* are recognized by those components. The reason for this is, that only references contain a `type` property, which tells the visualisation component how to handle the response (data obtain from a web service) of the requested reference URL. The reason for the distinction between *paths* and *references* is explained in [this issue](https://github.com/clarity-h2020/data-package/issues/27#issuecomment-514593973). For the end users creating new Data Packages and Resources it's mainly import to know that data that shall directly be visualised in CSIS tables, maps, etc. must be publicly accessible, e.g. from a WMS, via *references* URLs.
 
 ![grafik](https://user-images.githubusercontent.com/1788226/74540422-0a728500-4f40-11ea-9f78-815efa3b5ecc.png)
 
@@ -30,10 +30,10 @@ Accordingly, the template URL `...?service=WMS&version=1.1.0&request=GetMap&laye
 
 But why is `ENSMEAN` and `ENSSTD` and not part of the template URI, e.g. by including a third variable `{$ensemble}`? The reason is, that it is not part of the *scenario definition*. As already mentioned, a scenario consist currently of the following variables and supported values:
 
-variable   name | variable values
+variable name | variable values
 -- | --
-STUDY_VARIANT | BASELINE'
-TIME_PERIOD | Baseline', '20110101-20401231', '20410101-20701231', '20710101-21001231'
+STUDY_VARIANT | 'BASELINE'
+TIME_PERIOD | 'Baseline', '20110101-20401231', '20410101-20701231', '20710101-21001231'
 EMISSIONS_SCENARIO | Baseline', 'rcp26', 'rcp45', 'rcp85'
 EVENT_FREQUENCY | 'Rare', 'Occasional', 'Frequent'
 
@@ -54,10 +54,21 @@ Also important to note is, that Template Resources can only be visualised, e.g. 
 
 ### Parameter-based resource expansion
 
-Parameter-based resource expansion does not need a scenario. It is currently supported by the Map Component only. Basically, this feature can be used to create *n* map layer from one Template Resource. Unless Scenario based resource parametrisation, which will only create **one** parametrised map layer where the parameter values are taken from the *selected scenario*, Parameter-based resource expansion creates map layer *for all possible combinations* of parameters and their values. This is a powerful feature but as the number of parameters and allowed values resource URl increases,  quickly fill up 
+Parameter-based resource expansion does not need a scenario to be selected. It is currently supported by the Map Component only. Basically, this feature can be used to create *n* maps layer from one Template Resource. Unless scenario-based resource parametrisation, which will only create **one** parametrised map layer where the parameter values are taken from the *selected scenario*, parameter-based resource expansion creates map layer *for all possible combinations* of parameters and their values. This is a powerful feature, but it has to be used with care: Too many parameters and allowed values per template resource will quickly fill up the Map Component's Layer Control Widget (layers list). Having dozens of layers in this list is not very user friendly. Although layers can be organised in categories by [hazards](https://csis.myclimateservice.eu/admin/structure/taxonomy/manage/hazards/overview), this is not possible at the level of an individual template resource.
 
+**Example**: A Template resource with the variables `${recurrence}` and `${value}` and the following allowed values for parametrising a template URL like `http://.../stockholm_110_historic_O3-${recurrence}_${value}.nc`
 
+variable name | variable values 
+-- | --
+RECURRENCE | 'yearly', 'monthly'
+VALUE | 'mean', 'max' 'min'
 
+will be expanded into 6 distinct layers:
 
+- `http://...&layers=stockholm_110_historic_O3-yearly_mean.nc&...`
+- `http://...&layers=stockholm_110_historic_O3-monthly_mean.nc&...`
+- `http://...&layers=stockholm_110_historic_O3-yearly_min.nc&...`
+- etc.
 
+In the example above, additional variables could be included in template resource URL like ${airquality_parameter} (O3, CO, CO2, ...) and ${period} (historic, present, future). This would further reduce the number of template resources that have to be created in CSIS data package tool. However, with only 5 different air quality parameters, already 90 layers would be added to the map layers list. Moreover, there is no check that the automatically generated layer URLs actually exists. If there is no data available for mean yearly CO2, still the layer URL `http://...&layers=stockholm_110_historic_CO2-yearly_mean.nc&...` would be generated and added to the map layers list. 
 
