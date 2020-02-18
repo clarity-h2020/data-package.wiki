@@ -2,7 +2,7 @@ Template Resources are [Data Package Resources](https://github.com/clarity-h2020
 
 ### Scenario based resource parametrisation
 
-As the name suggests, scenario based resource parametrisation does only work in combination with a scenario. In CSIS, a scenario is understood as *combination* of the scenario parameters *time period*, *emissions scenario*, *event frequency* and *optionally variation* (with / without adaption). A study in CSIS may be assigned different scenarios.
+As the name suggests, scenario based resource parametrisation does only work in combination with a scenario (formerly called '[study preset](https://github.com/clarity-h2020/csis/issues/101)'. In CSIS, a scenario is understood as *combination* of the scenario parameters *time period*, *emissions scenario*, *event frequency* and *optionally variation* (with / without adaption). A study in CSIS may be assigned different scenarios.
 
 ![grafik](https://user-images.githubusercontent.com/1788226/74533188-494d0e80-4f31-11ea-8fcf-84f351a9b942.png)
 
@@ -37,9 +37,9 @@ TIME_PERIOD | 'Baseline', '20110101-20401231', '20410101-20701231', '20710101-21
 EMISSIONS_SCENARIO | Baseline', 'rcp26', 'rcp45', 'rcp85'
 EVENT_FREQUENCY | 'Rare', 'Occasional', 'Frequent'
 
-Both variable names and values are fixed, supporting new variables is currently not foreseen. While it *is* theoretically possible to [use different *values*](https://github.com/clarity-h2020/csis-helpers-module/issues/14#issuecomment-535830997), it is not recommended, though. Such ambiguities should be resolved at the level of the original data source, e.g. by aligning the resource name and service request parameters (e.g. WMS getMap `layers` query parameter) to variable values of the ["Variables" Taxonomy](https://csis.myclimateservice.eu/admin/structure/taxonomy/manage/dp_variables/overview).
+Both variable names and values are fixed, supporting new variables is currently not foreseen.
 
-**Important:** Variable names and respective values that shall be supported by the Template Resource have to be included as *tags* in the resource meta-data, in order to let CSIS visualisation components properly substitute `${variable}` placeholders in the request URL. When creating or editing a Resource, the respective existing tags from the ["Variables" Taxonomy](https://csis.myclimateservice.eu/admin/structure/taxonomy/manage/dp_variables/overview) have to be added as shown in the list below (screenshot from resource edition form in CSIS) :
+**Important:** Variable names and respective values that shall be supported by the Template Resource have to be included as *tags* in the resource meta-data, in order to let CSIS visualisation components properly substitute `${variable}` placeholders in the request URL. When creating or editing a Resource, the respective existing tags from the ["Variables" Taxonomy](https://csis.myclimateservice.eu/admin/structure/taxonomy/manage/dp_variables/overview) have to be added as shown in the list below (screenshot from resource editor form in CSIS) :
 
 ![grafik](https://user-images.githubusercontent.com/1788226/74634683-a977c680-5164-11ea-932f-771903e92586.png)
 
@@ -48,13 +48,15 @@ In the list above, the tags for supported variables are rendered as follows:
 - Format: `${variable}`: `value` *([Meaning](https://csis.myclimateservice.eu/admin/structure/taxonomy/manage/dp_variable_meanings/overview))*
 - Example: e.g. `time_period`: `19710101-20001231` *(Time Period: 1971 to 2000 (historical))* 
 
-*Meaning* is only a workaround to resolve ambiguity that could not resolved at the level of the original actual dataset, e.g. by chaining the resource URL. In some original dataset URL, the time period '1971 to 2000 (historical)' is represented by `19710101-20001231` in others as `Baseline`. 
+*Meaning* is only a workaround to resolve ambiguity that could not resolved at the level of the original actual dataset, e.g. by changing the resource URL. In some original dataset URL, the time period '1971 to 2000 (historical)' is represented by `19710101-20001231` in others as `Baseline`. Although it is possible to [use different *values*](https://github.com/clarity-h2020/csis-helpers-module/issues/14#issuecomment-535830997) for the same "meaning", it is not recommended, though. Such ambiguities should be resolved at the level of the original data source, e.g. by aligning the resource name and service request parameters (e.g. WMS getMap `layers` query parameter) to variable values of the ["Variables" Taxonomy](https://csis.myclimateservice.eu/admin/structure/taxonomy/manage/dp_variables/overview).
 
-Also important to note is, that Template Resources can only be visualised, e.g. as map layer, in the context of a study that that at least one scenario defined. 
+Also important to note is, that Template Resources can only be visualised, e.g. as map layer, in the context of a study that has at least one scenario defined. This means, that source resources cannot be shown a Data Package [Preview Map](https://csis.myclimateservice.eu/apps/map-component/build/DataPackagePreviewMap/?host=https://csis.myclimateservice.eu&study_area=POLYGON%20((18.9887%2059.8027,%2018.9887%2058.8153,%2017.029%2058.8153,%2017.029%2059.8027,%2018.9887%2059.8027))&datapackage_uuid=78fc80cd-a94a-4629-a9d9-fbdd820b5342&write_permissions=1&grouping_tag=taxonomy_term--eu_gl).
 
 ### Parameter-based resource expansion
 
-Parameter-based resource expansion does not need a scenario to be selected. It is currently supported by the Map Component only. Basically, this feature can be used to create *n* maps layer from one Template Resource. Unless scenario-based resource parametrisation, which will only create **one** parametrised map layer where the parameter values are taken from the *selected scenario*, parameter-based resource expansion creates map layer *for all possible combinations* of parameters and their values. This is a powerful feature, but it has to be used with care: Too many parameters and allowed values per template resource will quickly fill up the Map Component's Layer Control Widget (layers list). Having dozens of layers in this list is not very user friendly. Although layers can be organised in categories by [hazards](https://csis.myclimateservice.eu/admin/structure/taxonomy/manage/hazards/overview), this is not possible at the level of an individual template resource.
+Parameter-based resource expansion does not need a scenario to be selected. This *experimental* feature is currently supported by the Map Component only. Basically, this feature can be used to create *n* maps layer from one Template Resource. 
+
+Unless scenario-based resource parametrisation, which will only create **one** parametrised map layer where the parameter values are taken from the *selected scenario*, parameter-based resource expansion creates map layer *for all possible combinations* of parameters and their values. This is a powerful feature, but it has to be used with care: Too many parameters and allowed values per template resource will quickly fill up the Map Component's Layer Control Widget (layers list). Having dozens of layers in this list is not very user friendly. Although layers can be organised in categories by [hazards](https://csis.myclimateservice.eu/admin/structure/taxonomy/manage/hazards/overview), obviously this is not possible at the level of an individual template resource.
 
 **Example**: A Template resource with the variables `${recurrence}` and `${value}` and the following allowed values for parametrising a template URL like `http://.../stockholm_110_historic_O3-${recurrence}_${value}.nc`
 
@@ -70,5 +72,7 @@ will be expanded into 6 distinct layers:
 - `http://...&layers=stockholm_110_historic_O3-yearly_min.nc&...`
 - etc.
 
-In the example above, additional variables could be included in template resource URL like ${airquality_parameter} (O3, CO, CO2, ...) and ${period} (historic, present, future). This would further reduce the number of template resources that have to be created in CSIS data package tool. However, with only 5 different air quality parameters, already 90 layers would be added to the map layers list. Moreover, there is no check that the automatically generated layer URLs actually exists. If there is no data available for mean yearly CO2, still the layer URL `http://...&layers=stockholm_110_historic_CO2-yearly_mean.nc&...` would be generated and added to the map layers list. 
+In the example above, additional variables could be included in template resource URL like `${airquality_parameter}` (O3, CO, CO2, ...) and `${period}` (historic, present, future). This would further reduce the number of template resources that have to be created in CSIS data package tool. However, with only 5 different air quality parameters, already 90 layers would be added to the map layers list. Moreover, there is no check that the automatically generated layer URLs actually exists. If there is no data available for mean yearly CO2, still the layer URL `http://...&layers=stockholm_110_historic_CO2-yearly_mean.nc&...` would be generated and added to the map layers list.
+
+Another disadvantage is, that there is no control on how the layer is named in the layer control list. While for "regular" resources either the name of the resource or the name of the reference is used, layers generated from expanded template resources will have automatically generated names.
 
